@@ -500,7 +500,8 @@
     const yearsProgramming = Math.max(0, today.getFullYear() - startDate.getFullYear());
     document.querySelectorAll("[data-age]").forEach((element) => element.textContent = age);
     document.querySelectorAll("[data-years]").forEach((element) => element.textContent = yearsProgramming);
-    document.querySelector("[data-year]").textContent = today.getFullYear();
+    const yearEl = document.querySelector("[data-year]");
+    if (yearEl) yearEl.textContent = today.getFullYear();
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
